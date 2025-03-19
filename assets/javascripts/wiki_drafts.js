@@ -214,6 +214,8 @@
 
   // Function to load drafts and build the menu.
   async function loadDrafts(jsToolBar, background = false) {
+    const draftButton = jsToolBar.toolNodes.draft;
+
     const response = await $.ajax({
       url: `${relativeUrlRoot}/wiki_drafts/`,
       dataType: "json",
@@ -228,7 +230,9 @@
         $menu.append($menuItem);
       }
 
-      if (!background) showMenu(jsToolBar.toolNodes.draft);
+      if (!background && $(draftButton).is(":hover")) {
+        showMenu(draftButton);
+      }
     }
   }
 
