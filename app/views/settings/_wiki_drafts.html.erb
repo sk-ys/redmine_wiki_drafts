@@ -6,3 +6,7 @@
   <label for="settings[auto_save_interval_seconds]">Autosave interval (sec):</label>
   <%= number_field_tag 'settings[auto_save_interval_seconds]', @settings[:auto_save_interval_seconds], { step:1, min:0 } %>
 </p>
+<p class="">
+  <label for="settings_draft_button_position">Draft button position:</label>
+  <%= select_tag 'settings[draft_button_position]', options_for_select([['First', 'first'], ['Before Help', 'beforeHelp']], @settings[:draft_button_position]) %>
+</p>

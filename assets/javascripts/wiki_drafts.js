@@ -23,9 +23,17 @@
     };
 
     const jstbElements = {};
-    // Insert button to open draft menu to first of the toolbar
-    jstbElements["draft"] = draftButton;
+    // Insert button to open draft menu to before 'help' button.
+    if (WikiDrafts.settings.draftButtonPosition === "first") {
+      jstbElements["draft"] = draftButton;
+    }
     for (const e in jsToolBar.prototype.elements) {
+      if (
+        WikiDrafts.settings.draftButtonPosition === "beforeHelp" &&
+        e === "help"
+      ) {
+        jstbElements["draft"] = draftButton;
+      }
       jstbElements[e] = jsToolBar.prototype.elements[e];
     }
     jsToolBar.prototype.elements = jstbElements;

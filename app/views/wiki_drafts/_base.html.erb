@@ -6,6 +6,7 @@
           relativeUrlRoot: "<%= Redmine::Utils.relative_url_root %>",
           maxStoredSlots: <%= Setting.plugin_redmine_wiki_drafts[:max_stored_slots].to_i %>,
           autoSaveIntervalSeconds: <%= Setting.plugin_redmine_wiki_drafts[:auto_save_interval_seconds].to_i %>,
+          draftButtonPosition: "<%= Setting.plugin_redmine_wiki_drafts[:draft_button_position] %>" || "first",
         },
         resources: {
           t: {
