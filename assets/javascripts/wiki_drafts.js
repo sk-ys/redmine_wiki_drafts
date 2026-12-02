@@ -298,7 +298,6 @@
         alert(`${t.message.errorRestore}: ${response.message}`);
       }
     }
-    deleteDraft(slot);
   }
 
   // Function to handle draft deletion.
